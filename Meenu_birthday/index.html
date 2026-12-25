@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Mobile-first viewport: essential for fluid layouts on 320px phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d21" />
+  <meta
+    name="description"
+    content="An enchanted 26th December birthday card for Minu Sharma (Dadi Ma) — with a glowing tree, a wish upon a cake, and eight keepsake memories."
+  />
+  <title>Happy Birthday, Dadi Ma ✦ 26th December</title>
+
+  <!-- Tasteful display + body fonts (falls back gracefully offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Nunito+Sans:wght@300;400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styl.css" />
+</head>
+<body class="is-locked">
+  <!-- ===================================================================
+       MIDNIGHT LOCK OVERLAY (front page until 12:00 AM IST)
+       =================================================================== -->
+  <div id="birthday-lock-overlay" class="lock-overlay" role="dialog" aria-modal="true" aria-label="Birthday surprise locked until midnight">
+    <div class="lock-overlay__glow" aria-hidden="true"></div>
+    <div class="lock-overlay__card">
+      <p class="lock-overlay__eyebrow">✦ A Winter Surprise for Dadi Ma ✦</p>
+      <h2 class="lock-overlay__title">The Magic Unlocks at Midnight</h2>
+      <p class="lock-overlay__subtitle">
+        This birthday spell opens at <strong>12:00 AM, 26 December 2026 (IST)</strong>.
+        Come back when the countdown ends — and after that, more surprises
+        &amp; memories will keep finding their way back here.
+      </p>
+
+      <div class="lock-countdown" aria-live="polite" aria-label="Countdown to midnight IST">
+        <div class="lock-countdown__unit">
+          <span id="lock-days" class="lock-countdown__num">00</span>
+          <span class="lock-countdown__label">Days</span>
+        </div>
+        <span class="lock-countdown__sep" aria-hidden="true">:</span>
+        <div class="lock-countdown__unit">
+          <span id="lock-hours" class="lock-countdown__num">00</span>
+          <span class="lock-countdown__label">Hours</span>
+        </div>
+        <span class="lock-countdown__sep" aria-hidden="true">:</span>
+        <div class="lock-countdown__unit">
+          <span id="lock-mins" class="lock-countdown__num">00</span>
+          <span class="lock-countdown__label">Mins</span>
+        </div>
+        <span class="lock-countdown__sep" aria-hidden="true">:</span>
+        <div class="lock-countdown__unit">
+          <span id="lock-secs" class="lock-countdown__num">00</span>
+          <span class="lock-countdown__label">Secs</span>
+        </div>
+      </div>
+
+      <p class="lock-overlay__now" aria-live="off">Current IST: <span id="lock-now">Syncing online time…</span></p>
+
+      <p class="lock-overlay__note">
+        <span class="lock-overlay__note-icon" aria-hidden="true">🕯️</span>
+        More surprises &amp; memories are coming back to this site later. Keep this page close.
+      </p>
+      <p class="lock-overlay__date">26 · December 2026 · 12:00 AM IST</p>
+    </div>
+  </div>
+
+  <div id="birthday-content" aria-hidden="true">
+  <!-- ===================================================================
+       ATMOSPHERE LAYERS
+       All decorative canvases are pointer-events:none and sit behind
+       (or above, for cursor sparks) the content so they never block clicks.
+       =================================================================== -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div id="candle-sky" class="candle-sky" aria-hidden="true"></div>
+  <canvas id="spark-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===================================================================
+       MINIMAL MAGIC BAR
+       =================================================================== -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__date" aria-label="26th December">✦ 26 · DECEMBER ✦</span>
+      <button
+        type="button"
+        id="spark-toggle"
+        class="spark-toggle"
+        aria-pressed="false"
+        title="Toggle wand-spark cursor trail"
+      >
+        <span class="spark-toggle__icon" aria-hidden="true">✧</span>
+        <span class="spark-toggle__label">Wand Sparks</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         SECTION 1 — ENCHANTED TREE & HEARTFELT INTRO
+         ================================================================= -->
+    <section id="opening" class="section opening" aria-labelledby="hero-title">
+      <div class="moon-glow" aria-hidden="true"></div>
+
+      <div class="opening__stage">
+        <!-- Canvas draws a tree that grows branch by branch and blooms
+             with golden winter blossoms. Scaling is handled in script.js. -->
+        <canvas
+          id="tree-canvas"
+          class="tree-canvas"
+          role="img"
+          aria-label="An illuminated winter tree growing with golden blossoms and drifting sparks"
+        ></canvas>
+      </div>
+
+      <div class="opening__copy">
+        <p class="eyebrow reveal">A Winter Night, Eleven Years in the Making</p>
+        <h1 id="hero-title" class="hero-title reveal">
+          Happy Birthday,<br />
+          <span class="hero-title__name">Meenu Sharma</span>
+          <span class="hero-title__pet">(Dadi Ma)</span>
+        </h1>
+        <p class="hero-lede reveal">
+          On this quiet, candlelit 26th of December, may the whole sky lean down
+          to celebrate the person who has been my steady light through every
+          storm and every smile.
+        </p>
+        <p class="hero-note reveal">
+          From the laughter of Class 11th &amp; 12th to the quiet wisdom you
+          always offer — you have been less like a friend and more like an elder
+          sister who knows exactly when to guide, when to listen, and when to
+          simply say, <em>“I’m here.”</em>
+        </p>
+
+        <a href="#celebration" class="btn btn--gold reveal" id="cast-btn">
+          <span class="btn__spark" aria-hidden="true">✦</span>
+          Cast Celebration
+          <span class="btn__arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll into the magic</span>
+        <span class="scroll-hint__line"></span>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 2 — INTERACTIVE CAKE & 3-2-1 COUNTDOWN
+         ================================================================= -->
+    <section id="celebration" class="section celebration" aria-labelledby="cake-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Chapter Two · The Wish</p>
+        <h2 id="cake-title" class="section-title">Make a Wish Upon a Candle</h2>
+        <p class="section-subtitle">
+          Close your eyes, think of something wonderful, and let the winter
+          magic do the rest.
+        </p>
+      </div>
+
+      <!-- Cake stage: countdown overlay + pure CSS/HTML layered cake -->
+      <div class="cake-stage reveal">
+        <div
+          id="countdown"
+          class="countdown"
+          aria-live="assertive"
+          aria-atomic="true"
+          hidden
+        >
+          <span id="countdown-number" class="countdown__number">3</span>
+          <span class="countdown__word">make your wish…</span>
+        </div>
+
+        <div id="cake" class="cake" aria-label="A three-tier birthday cake with five glowing candles">
+          <!-- Floating golden stars around the cake -->
+          <span class="cake-star cake-star--1" aria-hidden="true">✦</span>
+          <span class="cake-star cake-star--2" aria-hidden="true">✧</span>
+          <span class="cake-star cake-star--3" aria-hidden="true">✦</span>
+
+          <!-- Five glowing candles; flames vanish into smoke when blown out -->
+          <div class="candles" aria-hidden="true">
+            <div class="candle candle--crimson">
+              <span class="candle__flame"><span class="candle__flame-core"></span></span>
+              <span class="candle__smoke"></span>
+              <span class="candle__wick"></span>
+              <span class="candle__body"></span>
+            </div>
+            <div class="candle candle--gold">
+              <span class="candle__flame"><span class="candle__flame-core"></span></span>
+              <span class="candle__smoke"></span>
+              <span class="candle__wick"></span>
+              <span class="candle__body"></span>
+            </div>
+            <div class="candle candle--emerald">
+              <span class="candle__flame"><span class="candle__flame-core"></span></span>
+              <span class="candle__smoke"></span>
+              <span class="candle__wick"></span>
+              <span class="candle__body"></span>
+            </div>
+            <div class="candle candle--gold">
+              <span class="candle__flame"><span class="candle__flame-core"></span></span>
+              <span class="candle__smoke"></span>
+              <span class="candle__wick"></span>
+              <span class="candle__body"></span>
+            </div>
+            <div class="candle candle--crimson">
+              <span class="candle__flame"><span class="candle__flame-core"></span></span>
+              <span class="candle__smoke"></span>
+              <span class="candle__wick"></span>
+              <span class="candle__body"></span>
+            </div>
+          </div>
+
+          <!-- Three frosted tiers, from smallest (top) to widest (bottom) -->
+          <div class="cake__tier cake__tier--top">
+            <span class="cake__icing"></span>
+            <span class="cake__sprinkles"></span>
+          </div>
+          <div class="cake__tier cake__tier--mid">
+            <span class="cake__icing"></span>
+            <span class="cake__sprinkles"></span>
+          </div>
+          <div class="cake__tier cake__tier--base">
+            <span class="cake__icing"></span>
+            <span class="cake__sprinkles"></span>
+          </div>
+          <div class="cake__plate" aria-hidden="true"></div>
+          <div class="cake__glow" aria-hidden="true"></div>
+        </div>
+
+        <div class="cake-actions">
+          <button type="button" id="wish-btn" class="btn btn--gold btn--large">
+            <span class="btn__spark" aria-hidden="true">✦</span>
+            <span id="wish-btn-label">Make a Wish · Lumos</span>
+          </button>
+          <p id="wish-hint" class="cake-actions__hint">
+            Five candles are waiting for your wish, Dadi Ma.
+          </p>
+        </div>
+      </div>
+
+      <!-- Parchment letter revealed when the countdown reaches zero -->
+      <article id="wish-letter" class="letter" aria-live="polite">
+        <div class="letter__seal" aria-hidden="true">✦</div>
+        <p class="letter__date">26th December · With All My Heart</p>
+        <h3 class="letter__title">Dear Dadi Ma,</h3>
+        <p>
+          Happy birthday to the person who has always felt like an elder sister
+          to me — the one I could run to when life felt tangled, and the one who
+          never once made me feel small for asking.
+        </p>
+        <p>
+          Through every situation in life, your calm advice, your quiet strength,
+          and your boundless warmth have been my compass. You listen without
+          judging, guide without shouting, and somehow make even the hardest
+          days feel survivable.
+        </p>
+        <p>
+          Class 11th and 12th will forever be golden in my memory because you
+          were there — the teasing, the late-night talks, the shared laughter,
+          the little moments that turned two school years into a story I will
+          keep forever.
+        </p>
+        <p class="letter__closing">
+          May this new year bring you health, peace, candlelight, and every joy
+          you so generously give to everyone around you.
+        </p>
+        <p class="letter__signoff">
+          With love &amp; a little magic,<br />
+          <span>Always yours ✦</span>
+        </p>
+      </article>
+    </section>
+
+    <!-- =================================================================
+         SECTION 3 — 8-PHOTO KEEPSAKE GALLERY
+         Photo 1–2: vertical 3:4 portraits (with me)
+         Photo 3–8: horizontal 4:3 group shots (inverted orientation)
+         ================================================================= -->
+    <section id="gallery" class="section gallery" aria-labelledby="gallery-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Chapter Three · The Keepsakes</p>
+        <h2 id="gallery-title" class="section-title">Portraits of Our Story</h2>
+        <p class="section-subtitle">
+          Hover to wake the magic · tap any photo to open it in the lightbox.
+        </p>
+      </div>
+
+      <!-- GROUP A: "Just Us" — exactly 2 vertical 3:4 portraits -->
+      <div class="gallery-group reveal">
+        <div class="gallery-group__head">
+          <h3 class="gallery-group__title">Just Us</h3>
+          <span class="gallery-group__rule" aria-hidden="true"></span>
+          <span class="gallery-group__count">01 — 02</span>
+        </div>
+
+        <div class="portrait-grid">
+          <figure class="photo-card photo-card--portrait" data-photo-index="0" tabindex="0" role="button"
+                  aria-label="Open photo 1: A quiet moment together">
+            <div class="photo-card__frame">
+                <!-- REPLACE WITH YOUR PHOTO 1 -->
+              <img
+                src="im1.jpeg"
+                alt="A quiet moment together — Photo 1"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="photo-card__shimmer" aria-hidden="true"></span>
+              <span class="photo-card__badge" aria-hidden="true">✦</span>
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__num">01</span>
+              A quiet moment, just us
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card--portrait" data-photo-index="1" tabindex="0" role="button"
+                  aria-label="Open photo 2: Dadi Ma's smile">
+            <div class="photo-card__frame">
+                <!-- REPLACE WITH YOUR PHOTO 2 -->
+              <img
+                src="im2.jpeg"
+                alt="Dadi Ma smiling — Photo 2"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="photo-card__shimmer" aria-hidden="true"></span>
+              <span class="photo-card__badge" aria-hidden="true">✦</span>
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__num">02</span>
+              The smile that steadies me
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- GROUP B: "Class 11th & 12th Squad" — exactly 6 horizontal 4:3 images -->
+      <div class="gallery-group reveal">
+        <div class="gallery-group__head">
+          <h3 class="gallery-group__title">Class 11th &amp; 12th Squad</h3>
+          <span class="gallery-group__rule" aria-hidden="true"></span>
+          <span class="gallery-group__count">03 — 08</span>
+        </div>
+
+        <div class="squad-grid">
+          <figure class="photo-card photo-card--landscape" data-photo-index="2" tabindex="0" role="button"
+                  aria-label="Open photo 3: Classroom chaos">
+            <div class="photo-card__frame">
+                <!-- REPLACE WITH YOUR PHOTO 3 -->
+              <img
+                src="im3.jpeg"
+                alt="Classroom memories — Photo 3"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="photo-card__shimmer" aria-hidden="true"></span>
+              <span class="photo-card__badge" aria-hidden="true">✦</span>
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__num">03</span>
+              Night out with friends(little bit)
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card--landscape" data-photo-index="3" tabindex="0" role="button"
+                  aria-label="Open photo 4: The corridor crew">
+            <div class="photo-card__frame">
+                <!-- REPLACE WITH YOUR PHOTO 4 -->
+              <img
+                src="im4.jpeg"
+                alt="The corridor crew — Photo 4"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="photo-card__shimmer" aria-hidden="true"></span>
+              <span class="photo-card__badge" aria-hidden="true">✦</span>
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__num">04</span>
+              Farewell
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card--landscape" data-photo-index="4" tabindex="0" role="button"
+                  aria-label="Open photo 5: Lunchtime legends">
+            <div class="photo-card__frame">
+                <!-- REPLACE WITH YOUR PHOTO 5 -->
+              <img
+                src="im5.jpeg"
+                alt="Lunchtime memories — Photo 5"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="photo-card__shimmer" aria-hidden="true"></span>
+              <span class="photo-card__badge" aria-hidden="true">✦</span>
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__num">05</span>
+              Wedding Celebration
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card--landscape" data-photo-index="5" tabindex="0" role="button"
+                  aria-label="Open photo 6: Exam-night courage">
+            <div class="photo-card__frame">
+                <!-- REPLACE WITH YOUR PHOTO 6 -->
+              <img
+                src="im6.jpeg"
+                alt="Exam season together — Photo 6"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="photo-card__shimmer" aria-hidden="true"></span>
+              <span class="photo-card__badge" aria-hidden="true">✦</span>
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__num">06</span>
+              Seniors Farewell
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card--landscape" data-photo-index="6" tabindex="0" role="button"
+                  aria-label="Open photo 7: Golden afternoon moments">
+            <div class="photo-card__frame">
+                <!-- REPLACE WITH YOUR PHOTO 7 -->
+              <img
+                src="im7.jpeg"
+                alt="Golden afternoon together — Photo 7"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="photo-card__shimmer" aria-hidden="true"></span>
+              <span class="photo-card__badge" aria-hidden="true">✦</span>
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__num">07</span>
+              Golden Morning 
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card--landscape" data-photo-index="7" tabindex="0" role="button"
+                  aria-label="Open photo 8: Forever our squad">
+            <div class="photo-card__frame">
+                <!-- REPLACE WITH YOUR PHOTO 8 -->
+              <img
+                src="im8.jpeg"
+                alt="The whole squad together — Photo 8"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="photo-card__shimmer" aria-hidden="true"></span>
+              <span class="photo-card__badge" aria-hidden="true">✦</span>
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__num">08</span>
+              Forever our squad
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__ornament" aria-hidden="true">✦ &nbsp; ✧ &nbsp; ✦</div>
+    <p class="footer__line">
+      May your days be warm, your candles bright, and your path always lit,
+      <strong>Dadi Ma</strong>.
+    </p>
+    <p class="footer__meta">Happy Birthday · 26th December</p>
+    <a href="#opening" class="footer__top">Back to the beginning ↑</a>
+  </footer>
+
+  <!-- ===================================================================
+       LIGHTBOX MODAL (Next / Previous, Escape, Arrow keys, Touch swipe)
+       =================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true"
+       aria-label="Photo viewer" aria-hidden="true" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+
+    <div class="lightbox__content">
+      <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close photo viewer">×</button>
+      <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+
+      <figure class="lightbox__figure">
+        <div class="lightbox__image-wrap">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <figcaption class="lightbox__caption">
+          <span id="lightbox-caption"></span>
+          <span id="lightbox-counter" class="lightbox__counter"></span>
+        </figcaption>
+      </figure>
+
+      <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next photo">›</button>
+    </div>
+  </div>
+
+  </div><!-- /#birthday-content -->
+
+  <script src="script.js"></script>
+</body>
+</html>
